@@ -7,7 +7,7 @@
   <meta name="description" content="Your sounds become a real song: in time, in key, mixed and mastered. Record, or open files you already have. All on your device: no AI, no cloud, no account." />
   
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#150618" />
+  <meta name="theme-color" content="#0b0418" />
   <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png" />
   <style>
     
@@ -64,7 +64,7 @@
  background-image:
         
  repeating-linear-gradient(180deg,
- transparent 0 3px, rgba(6,13,24,.55) 3px 5px),
+ transparent 0 calc(3px / var(--stira, 1)), rgba(6,13,24,.55) calc(3px / var(--stira, 1)) calc(5px / var(--stira, 1))),
         
  linear-gradient(180deg, var(--giallo) 0%, var(--giallo) 34%, var(--cresta) 62%, var(--arancio) 100%);
       -webkit-background-clip: text; background-clip: text;
@@ -78,7 +78,9 @@
     body.linguaNonMono .recHint, body.linguaNonMono button, body.linguaNonMono .note {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif !important;
     }
-    .sub { text-align: center; color: var(--testo-2); font-size: 14px; margin-bottom: 18px; } 
+    .sub { text-align: center; color: var(--testo-2); font-size: 14px; margin-top: -8px; margin-bottom: 18px; }
+    
+    .sub > span:first-child { display: block; font-size: 9px; line-height: 1.4; letter-spacing: .5px; } 
     .subNota { display: block; color: var(--testo-3); font-size: 9px; line-height: 1.4; margin-top: 2px; } 
     
     .label, .chip, .fmtChip b, .fmtLabel, .rectime, .recmax, .progTimes,
@@ -192,7 +194,7 @@
  cursor: pointer; margin-bottom: 16px; }
     .tipFine { color: var(--testo-3); font-size: 11px; text-align: center; line-height: 1.45; }
     
-    .logoRow { display: flex; align-items: center; justify-content: center; gap: 14px; position: relative; }
+    .logoRow { display: flex; align-items: center; justify-content: center; gap: 14px; position: relative; margin-top: 22px; } 
     
     .logoRow img.parrot { width: 96px; height: 96px; flex: none; object-fit: contain;
       filter: drop-shadow(0 0 10px rgba(1,205,254,.35)) drop-shadow(0 0 20px rgba(204,122,206,.25)); }
@@ -306,6 +308,143 @@
     .histMenu button:last-child { border-bottom: 0; }
     .histMenu button:active { background: var(--blu-2); }
     .histItem audio { width: 100%; height: 34px; margin-top: 2px; }
+    
+    #genres, #scales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    #meters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    #genres .chip, #scales .chip { padding: 7px 13px 7px 6px; font-size: 12px; letter-spacing: 0; text-align: center; min-width: 0; }
+    #meters .chip { padding: 7px 4px; font-size: 12px; letter-spacing: 0; text-align: center; min-width: 0; }
+    #genres .chip.lungo, #scales .chip.lungo { font-size: 11px; }
+    
+    #scales .chip { display: flex; align-items: center; justify-content: center; height: 34px; padding-top: 0; padding-bottom: 0; }
+    #scales .chip .chipNome { flex: 1 1 auto; min-width: 0; }
+    #scales .chip.dueRighe .chipNome { white-space: normal; line-height: 1.05; }
+    
+    .chipNome { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #genres .chipQ, #scales .chipQ { position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; margin: 0; font-size: 8px; border-width: 1px; }
+    #genres .chipQ::after, #scales .chipQ::after { content: ''; position: absolute; inset: -7px -5px -9px -9px; }
+    #genPanel .label { margin: 8px 0 5px; }
+    
+    #genBtn { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 30; }
+    #genBtn:disabled { opacity: 1; filter: brightness(.82); }
+    body.conBrano #genBtn { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+    
+    @keyframes balla { from { transform: translateY(1px) rotate(-9deg); } to { transform: translateY(-3px) rotate(9deg); } }
+    .pBalla { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; margin: -8px 6px -5px 0; animation: balla .45s ease-in-out infinite alternate; }
+    body.alLavoro .logoRow img.parrot { animation: balla .45s ease-in-out infinite alternate; }
+    @media (prefers-reduced-motion: reduce) { .pBalla, body.alLavoro .logoRow img.parrot { animation: none; } }
+    
+    .trackTitle { color: var(--testo); font-size: 20px; font-weight: 700; text-align: center; margin: 12px 0 0; letter-spacing: 1px; }
+    .trackTitle + .trackName { margin-top: 4px; }
+    
+    body { background: linear-gradient(180deg, #0b0418 0%, #1a0730 45%, #2b0a3d 70%, #12041c 100%) fixed; }
+    
+    body::before { content: ''; position: fixed; left: -60%; right: -60%; bottom: -10vh; height: 50vh; z-index: -1; pointer-events: none;
+      background-image: linear-gradient(rgba(255,70,200,.75) 2px, transparent 2px), linear-gradient(90deg, rgba(1,205,254,.6) 2px, transparent 2px);
+      background-size: 100% 44px, 70px 100%; transform-origin: 50% 0%; transform: perspective(300px) rotateX(64deg) translateY(0);
+      animation: griglia 1.4s linear infinite; will-change: transform; } 
+    @keyframes griglia { from { transform: perspective(300px) rotateX(64deg) translateY(0); } to { transform: perspective(300px) rotateX(64deg) translateY(44px); } }
+    body.alLavoro::before { animation-duration: .55s; } 
+    
+    body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 22vh; height: 18vh; z-index: -1; pointer-events: none;
+      background: linear-gradient(180deg, #26093b 0%, rgba(38,9,59,.75) 30%, rgba(38,9,59,0) 100%); border-top: 2px solid #ff9ecb; box-shadow: 0 -2px 18px 2px rgba(255,126,182,.55); }
+    @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+    
+    .logoRow::before { content: ''; position: absolute; left: calc(50% - 122px); top: 44%; width: 78px; height: 78px; transform: translate(-50%, -50%); border-radius: 50%; z-index: -1;
+      background: linear-gradient(180deg, #ffd166 0%, #ff8a5c 45%, #ff4fb0 100%); opacity: .8; box-shadow: 0 0 22px rgba(255,138,92,.55);
+      -webkit-mask-image: linear-gradient(180deg, #000 0 52%, transparent 52% 56%, #000 56% 64%, transparent 64% 69%, #000 69% 76%, transparent 76% 82%, #000 82% 88%, transparent 88% 95%, #000 95%);
+      mask-image: linear-gradient(180deg, #000 0 52%, transparent 52% 56%, #000 56% 64%, transparent 64% 69%, #000 69% 76%, transparent 76% 82%, #000 82% 88%, transparent 88% 95%, #000 95%); }
+    .logoRow::after { content: ''; position: absolute; left: calc(50% - 96px); top: 38%; width: 150px; height: 104px; transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(255,48,64,.62) 0%, rgba(255,48,64,.28) 45%, rgba(255,48,64,0) 100%); }
+    [dir="rtl"] .logoRow::before { left: calc(50% + 122px); }
+    [dir="rtl"] .logoRow::after { left: calc(50% + 96px); }
+    .logoRow img.parrot { filter: none; }
+    .sub > span:first-child { color: #8fefff; text-shadow: 0 0 8px rgba(1,205,254,.6); }
+    
+    .card { border: 1px solid #ff7eb6; background: rgba(18,5,28,.72); box-shadow: 0 0 0 1px rgba(1,205,254,.35), 0 0 22px rgba(255,79,176,.35), inset 0 0 26px rgba(1,205,254,.07); }
+    button.big { border: 1px solid #01cdfe; background: rgba(10,4,20,.9) !important; color: #8fefff !important; text-transform: uppercase; letter-spacing: 1px;
+      box-shadow: 0 0 12px rgba(1,205,254,.45), inset 0 0 10px rgba(1,205,254,.12); text-shadow: 0 0 8px rgba(1,205,254,.7); }
+    button.big::before { content: '[ '; opacity: .6; }
+    button.big::after { content: ' ]'; opacity: .6; }
+    button.big.rec { background: linear-gradient(180deg, #ff5fc4 0%, #b23cff 100%) !important; color: #12041c !important; border-color: #ffd1f0; box-shadow: 0 0 18px rgba(255,79,176,.75); text-shadow: none; }
+    button.big.gen, button.big.exp { background: linear-gradient(180deg, #ffd166 0%, #ff7a59 100%) !important; color: #12041c !important; border-color: #fff1c9; box-shadow: 0 0 18px rgba(255,138,92,.75); text-shadow: none; }
+    #genBtn { letter-spacing: 0; font-size: 15px; }
+    #expBtn:disabled, #shareBtn:disabled { opacity: .62; } 
+    .chip { border: 1px solid rgba(255,126,182,.65); background: rgba(10,4,20,.85); color: #f6dff5; text-transform: uppercase; }
+    .chip:hover { background: rgba(255,126,182,.22); }
+    .chip.on { background: #01cdfe; color: #0b0418; border-color: #eaffff; box-shadow: 0 0 14px rgba(1,205,254,.85); }
+    .label { color: #ffd166; letter-spacing: 2px; text-shadow: 0 0 8px rgba(255,209,102,.5); }
+    .label::before { content: '\25E2  '; color: #ff7eb6; }
+    .label::after { content: ' \2500\2500\2500'; color: #ff7eb6; opacity: .7; }
+    #sndRecap, #recapFile { border: 1px solid rgba(1,205,254,.4) !important; color: #a9e9f5 !important; background: rgba(10,4,20,.6); }
+    .note { background: rgba(11,4,24,.72); padding: 8px 6px; } 
+    
+    body.linguaNonMono button.big, body.linguaNonMono .chip, body.linguaNonMono .label { letter-spacing: 0; }
+    
+    #homeBtn { display: none !important; } 
+    .wrap { display: flex; flex-direction: column; }
+    .passo { display: contents; }
+    .passo > * { order: 50; }
+    #status { order: 30; margin-top: 10px; }
+    body[data-passo="2"] #status { order: 5; margin: 0 0 10px; } 
+    .wrap > .note { order: 90; }
+    body:not([data-passo]) #s2, body:not([data-passo]) #s3,
+    body[data-passo="1"] #s2, body[data-passo="1"] #s3,
+    body[data-passo="2"] #s1, body[data-passo="2"] #s3,
+    body[data-passo="3"] #s1, body[data-passo="3"] #s2 { display: none; }
+    #s1 > .card, #s2 > #genPanel, #s3 > #result { order: 10; }
+    #s3 > #playProg { order: 12; }
+    #s3 > #playBtn { order: 14; }
+    #genRiga { order: 20; }
+    body:not(.conBrano) #s3 > * { display: none !important; } 
+    .card { margin-bottom: 0; } 
+    
+    .passi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
+    .pTab { font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 8px 4px; border-radius: 0; cursor: pointer;
+      border: 1px solid rgba(255,126,182,.65); background: rgba(10,4,20,.85); color: #f6dff5; text-transform: uppercase; font-size: 12px; letter-spacing: .5px; }
+    .pTab b { color: #ffd166; font-weight: 700; }
+    .pTab span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pTab.on { background: #01cdfe; color: #0b0418; border-color: #eaffff; box-shadow: 0 0 14px rgba(1,205,254,.85); font-weight: 700; }
+    .pTab.on b { color: #0b0418; }
+    .pTab:disabled { opacity: .4; cursor: default; }
+    
+    .dueTasti { display: flex; gap: 10px; align-items: stretch; margin-top: 10px; }
+    .dueTasti > button.big { flex: 1 1 0; min-width: 0; margin-top: 0; padding: 14px 6px; font-size: 13px; letter-spacing: 0; }
+    .dueTasti > button.big::before, .dueTasti > button.big::after { content: none; }
+    #genPanel > .dueTasti { margin-top: 0; }
+    
+    #genRiga { display: flex; gap: 8px; align-items: stretch; position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 30; }
+    #genRiga > #genBtn { position: static; flex: 1 1 auto; min-width: 0; }
+    #vaiBrano { display: none; flex: none; width: 58px; margin-top: 10px; padding: 0; border-radius: 0; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 700;
+      border: 1px solid #01cdfe; background: rgba(10,4,20,.95); color: #8fefff; box-shadow: 0 0 14px rgba(1,205,254,.5); }
+    body.conBrano #vaiBrano { display: block; }
+    
+    .altro { margin: 10px 0 2px; border: 1px solid rgba(255,126,182,.45); background: rgba(10,4,20,.55); }
+    .altro > summary { list-style: none; cursor: pointer; padding: 9px 10px; display: flex; align-items: center; gap: 8px; color: #f6dff5; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; }
+    .altro > summary::-webkit-details-marker { display: none; }
+    .altro > summary::before { content: '\2699'; color: #ffd166; }
+    .altro > summary::after { content: '\25BE'; color: #ffd166; margin-inline-start: auto; }
+    .altro[open] > summary::after { content: '\25B4'; }
+    .altro[open] { padding: 0 10px 10px; }
+    .altro[open] > summary { padding-left: 0; padding-right: 0; }
+    
+    button.big.vid { background: linear-gradient(180deg, #8ff7ff 0%, #01cdfe 100%) !important; color: #06121c !important; border-color: #eaffff; box-shadow: 0 0 18px rgba(1,205,254,.75); text-shadow: none; }
+    #s3 > .keepHint { margin: 16px 4px 0; }
+    .sottoNote { margin-top: 12px; text-align: center; }
+    .sottoNote .subNota { font-size: 10px; }
+    
+    @media (min-width: 1000px) {
+      .wrap { max-width: 1380px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 22px; align-items: start; }
+      .wrap > .logoRow, .wrap > .sub, .wrap > .passi, .wrap > #status, .wrap > .note { grid-column: 1 / -1; }
+      .passi { gap: 22px; }
+      .pTab { cursor: default; }
+      .pTab.on { background: rgba(10,4,20,.85); color: #f6dff5; border-color: rgba(255,126,182,.65); box-shadow: none; font-weight: 400; } 
+      .pTab.on b { color: #ffd166; }
+      #status, body[data-passo] #status { order: 0; margin: 0 0 12px; }
+      body[data-passo] #s1, body[data-passo] #s2, body[data-passo] #s3,
+      body:not([data-passo]) #s1, body:not([data-passo]) #s2, body:not([data-passo]) #s3 { display: flex; flex-direction: column; min-width: 0; }
+      #s1 { grid-column: 1; } #s2 { grid-column: 2; } #s3 { grid-column: 3; }
+      #vaiBrano, #stileBtn { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -313,18 +452,21 @@
 
   <div class="wrap">
     <h1 class="logoRow"><img class="parrot" src="parrot.png" alt="MC Parrot DJ cockatoo" /><span>MC Parrot</span></h1>
-    <div class="sub"><span>the sounds you record → a song</span><span class="subNota">We don't collect cookies or any personal data. We don't care who you are. Just have fun.</span><span class="subNota">Every sound comes only from your own recording: nothing added from outside, nothing downloaded. It works in airplane mode too.</span></div>
+    <div class="sub"><span>your sounds, your videos → a song, a music video</span></div>
 
+    
+    <nav id="passi" class="passi">
+      <button type="button" class="pTab on" data-vai="1"><b>1</b><span>Sounds</span></button>
+      <button type="button" class="pTab" data-vai="2" disabled><b>2</b><span>Style</span></button>
+      <button type="button" class="pTab" data-vai="3" disabled><b>3</b><span>Song</span></button>
+    </nav>
+    
+    <div id="status" class="status"></div>
+
+    
+    <section id="s1" class="passo">
     <div class="card">
       <div class="row" style="justify-content:center"><span id="recTime" style="color:var(--testo-2);font-size:19px;font-weight:700;">Ready to record</span></div>
-      
-      <div id="recHint" class="recHint">
-        <span>Record a mix of sounds. The more musical and varied, the richer the song:</span><br />
-        <span class="rh">🥁 <b>Beat</b>: tap objects, clap, knock, tick</span>
-        <span class="rh rhMel">🎵 <b>Melody</b>: hum a tune, whistle, a few notes on any instrument, tink a glass or bottle</span>
-        <span class="rh">🔊 <b>Bass</b>: a low “boom”, a soft thump, a low hum, a punch in the wall or table</span>
-        <span class="rh">🎤 <b>Voice</b>: say or sing a short phrase (repeat it a couple of times)</span>
-      </div>
       
       <div id="guidaBox" class="guidaBox"><div id="guidaPasso" class="guidaPasso"></div><div id="guidaTesto" class="guidaTesto"></div><div id="guidaTip" class="guidaTip"></div><div class="progTrack"><div id="guidaFill" class="progFill"></div></div></div>
       
@@ -340,21 +482,51 @@
         <div id="recHit" class="progHit" title="Click to jump to a point"><div class="progTrack"><div id="recFill" class="progFill"></div></div></div>
         <div class="progTimes"><span id="recNow">0:00</span><span id="recTot">0:00</span></div>
       </div>
+      
+      <div id="recHint" class="recHint">
+        <span>Record a mix of sounds. The more musical and varied, the richer the song:</span><br />
+        <span class="rh">🥁 <b>Beat</b>: tap objects, clap, knock, tick</span>
+        <span class="rh rhMel">🎵 <b>Melody</b>: hum a tune, whistle, a few notes on any instrument, tink a glass or bottle</span>
+        <span class="rh">🔊 <b>Bass</b>: a low “boom”, a soft thump, a low hum, a punch in the wall or table</span>
+        <span class="rh">🎤 <b>Voice</b>: say or sing a short phrase (repeat it a couple of times)</span>
+      </div>
     </div>
+    
+    
+    <button id="tutBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎓 Tutorial</button>
 
     
+    <button id="openBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">📂 Open audio or video files</button>
+    
+    <button id="addBtn" class="big" style="display:none;background:var(--blu-3);color:var(--blu-5)">➕ Add files</button>
+    <div id="openPerm" class="tipFine" style="margin-top:12px;color:var(--testo-2);font-size:12px">Only use audio you have permission to use.</div>
+    
+    <div class="sottoNote"><span class="subNota">We don't collect cookies or any personal data. We don't care who you are. Just have fun.</span>
+    <span class="subNota">Every sound comes only from your own recording: nothing added from outside, nothing downloaded. It works in airplane mode too.</span></div>
+    </section>
+
+    
+    <section id="s2" class="passo">
+    
     <div class="card" id="genPanel" style="display:none">
-      <button id="surpriseBtn" class="big" style="background:var(--blu-3);color:var(--blu-5);margin-top:0">🎲 Surprise me</button>
       
-      <button id="mixBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🔀 Mix genres</button>
+      <div class="dueTasti">
+        <button id="surpriseBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎲 Surprise me</button>
+        <button id="mixBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🔀 Mix genres</button>
+      </div>
+      
       <div class="label">Genre</div>
       <div id="genres" class="chips"></div>
+      
+      <details id="altro" class="altro">
+        <summary><span id="altroRias"></span></summary>
       <div class="label">Scale</div>
       <div id="scales" class="chips"></div>
       <div class="label">Meter</div>
       <div id="meters" class="chips"></div>
       <div class="label">Tempo (BPM): <span id="bpmVal">112</span></div>
       <div class="row"><input id="bpm" type="range" min="50" max="200" value="112" /></div>
+      </details>
       
       <div class="label">Length</div>
       <div id="lengths" class="chips">
@@ -363,37 +535,55 @@
         <div id="lenFull" class="chip bloccato"><span id="lenFullLock">🔒 </span><span>Full song</span><span class="chipSub">2:30 - 3:30</span></div>
       </div>
     </div>
+    
+    <div id="genRiga">
+      <button id="genBtn" class="big gen" style="display:none" disabled>♪ Generate music</button>
+      <button id="vaiBrano" type="button" title="Song" aria-label="Song">3 ›</button>
+    </div>
+    
+    <div id="sndRecap" style="display:none;margin-top:10px;padding:8px 10px;border:2px solid var(--blu-3);color:var(--blu-4);font-size:12px;letter-spacing:0.02em"></div>
+    
+    <pre id="recapFile" style="display:none;margin:4px 0 0;padding:6px 10px;border:2px solid var(--blu-3);color:var(--blu-4);font-size:10px;line-height:1.15;white-space:pre;overflow:auto;max-height:190px"></pre>
+    </section>
 
+    
+    <section id="s3" class="passo">
+    
+    <div id="result" style="display:none">
+      <div id="trackTitle" class="trackTitle"></div>
+      <div id="trackName" class="trackName"></div>
+    </div>
     
     <div id="playProg" class="playProg">
       
       <div id="progHit" class="progHit" title="Click to jump to a point"><div class="progTrack"><div id="progFill" class="progFill"></div></div></div>
       <div class="progTimes"><span id="progNow">0:00</span><span id="progTot">0:00</span></div>
     </div>
-
-    <button id="genBtn" class="big gen" style="display:none" disabled>♪ Generate music</button>
     
-    <div id="status" class="status"></div>
-
+    <button id="playBtn" class="big gen"></button>
     
-    <div id="result" style="display:none">
-      <div id="trackName" class="trackName"></div>
-      
-      <div id="keepHint" class="keepHint">Like this one? Download or share it now: press Generate again and you'll get a different take, not this one.</div>
+    <div id="videoBox" style="display:none">
+      <button id="videoBtn" class="big vid">🎬 Make a video</button>
     </div>
-
-    <button id="expBtn" class="big exp" style="display:none" disabled>⤓ Download</button>
     
-    <button id="shareBtn" class="big gen" style="display:none" disabled>⤴ Share</button>
+    <div class="dueTasti">
+      <button id="expBtn" class="big" style="display:none" disabled>⤓ Download</button>
+      
+      <button id="shareBtn" class="big" style="display:none" disabled>⤴ Share</button>
+    </div>
     
     <button id="stemsBtn" class="big" style="display:none;background:var(--blu-3);color:var(--blu-5)" disabled>🎚 Stems (separate tracks)</button>
     
-    <div id="videoBox" style="display:none;margin-top:10px">
-      <button id="videoBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎬 Make a video</button>
-    </div>
-
-    
     <button id="tlBtn" class="big edb" style="display:none">✎ Send to editor</button>
+      
+      <div id="keepHint" class="keepHint">Like this one? Download or share it now: press Generate again and you'll get a different take, not this one.</div>
+    
+    <div class="dueTasti">
+      <button id="againBtn" class="big">♪ Generate music</button>
+      <button id="stileBtn" class="big">← <span>Style</span></button>
+    </div>
+    </section>
+
     <div id="tlPanel" class="histPanel">
       <div class="histCard" style="max-width:1100px;width:96vw">
         
@@ -433,15 +623,6 @@
       </div>
     </div>
 
-    
-    
-    <button id="tutBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎓 Tutorial</button>
-
-    
-    <button id="openBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">📂 Open</button>
-    
-    <button id="addBtn" class="big" style="display:none;background:var(--blu-3);color:var(--blu-5)">➕ Add files</button>
-    <div id="openPerm" class="tipFine" style="margin-top:12px;color:var(--testo-2);font-size:12px">Only use audio you have permission to use.</div>
     
     <button id="homeBtn" class="homeBtn" title="Back" aria-label="Back">←</button>
     <input id="openInput" type="file" multiple accept="audio/*,video/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.opus,.aiff,.aif,.mp4,.m4v,.mov,.webm,.mkv,.3gp" style="display:none" />
@@ -567,10 +748,6 @@
       </div>
     </div>
 
-    
-    <div id="sndRecap" style="display:none;margin-top:10px;padding:8px 10px;border:2px solid var(--blu-3);color:var(--blu-4);font-size:12px;letter-spacing:0.02em"></div>
-    
-    <pre id="recapFile" style="display:none;margin:4px 0 0;padding:6px 10px;border:2px solid var(--blu-3);color:var(--blu-4);font-size:10px;line-height:1.15;white-space:pre;overflow:auto;max-height:190px"></pre>
     <div class="note">
       <span>Everything happens on your device: your sounds and videos are never uploaded anywhere.</span><br />
       
