@@ -613,6 +613,18 @@
     
     <button id="playBtn" class="big gen"></button>
     
+    <div id="djLivePanel" class="card" style="display:none;padding:12px">
+      <div class="dueTasti"><select id="djlGenere" style="flex:1;min-width:0;padding:10px 6px;background:var(--blu-3);color:var(--blu-5);border:0;border-radius:0"></select><select id="djlScala" style="flex:1;min-width:0;padding:10px 6px;background:var(--blu-3);color:var(--blu-5);border:0;border-radius:0"></select></div>
+      <div class="label" style="margin-top:10px"><span>BPM</span>: <span id="djlBpmVal">112</span></div>
+      <div class="row"><input id="djlBpm" type="range" min="50" max="200" value="112" style="width:100%" /></div>
+      <div class="label" style="margin-top:8px"><span>Filter</span></div>
+      <div class="row"><input id="djlFiltro" type="range" min="-100" max="100" value="0" style="width:100%" /></div>
+      <div class="label" style="margin-top:8px"><span>Echo</span></div>
+      <div class="row"><input id="djlEco" type="range" min="0" max="100" value="0" style="width:100%" /></div>
+      <div class="label" style="margin-top:8px"><span>Volume</span></div>
+      <div class="row"><input id="djlVol" type="range" min="0" max="120" value="100" style="width:100%" /></div>
+    </div>
+    
     <div id="videoBox" style="display:none">
       <button id="videoBtn" class="big vid">🎬 Make a video</button>
     </div>
@@ -622,6 +634,8 @@
       
       <button id="shareBtn" class="big" style="display:none" disabled>⤴ Share</button>
     </div>
+    
+    <div id="expNota" style="display:none;font-size:13px;line-height:1.45;opacity:.8;margin:6px 4px 10px;text-align:center"><div>🎛 The exported song can be opened in a DAW such as FL Studio (PRO feature).</div><div>🎞 The video comes with a project file: open it in an editor such as Premiere or DaVinci Resolve and you get the timeline with every cut.</div></div>
     
     
     <button id="clipBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">✂ Clip 30s</button>
@@ -718,6 +732,7 @@
         <button id="histBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">⏱ History</button>
         <button id="srcPagina" class="big" style="background:var(--blu-3);color:var(--blu-5)">📂 Open audio or video files</button>
         <button id="srcFiles" class="big" style="background:var(--blu-3);color:var(--blu-5)">📁 Phone folders</button>
+        <button id="srcCerca" class="big" style="background:var(--blu-3);color:var(--blu-5);display:none">🔎 Find sounds on the phone</button>
         <button id="srcRec" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎙 Voice recorder</button>
         <button id="srcCam" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎥 Camera videos</button>
         <button id="srcWa" class="big" style="background:var(--blu-3);color:var(--blu-5)">💬 WhatsApp</button>
@@ -737,6 +752,31 @@
           <div id="fmt-wav" class="fmtChip on"><b>WAV</b><span>lossless · big</span></div>
           <div id="fmt-mp3" class="fmtChip"><b>MP3</b><span>320 kbps · small</span></div>
         </div>
+      </div>
+    </div>
+
+    
+    <div id="djSheet" class="tipBack" style="z-index:70">
+      <div class="tipCard" style="max-height:92vh;overflow:auto">
+        <div id="djClose" class="tipClose">✕</div>
+        <div id="djTit" class="tipTitle">Setlist</div>
+        <div id="djRighe" style="display:flex;flex-direction:column;gap:6px;margin:10px 0"></div>
+        <div class="dueTasti">
+          <button id="djAdd" class="big" style="background:var(--blu-3);color:var(--blu-5)">＋ Add track</button>
+          <button id="djMescola" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎲 Shuffle</button>
+        </div>
+        <button id="djVia" class="big gen">▶ Play the set</button>
+      </div>
+    </div>
+
+    
+    <div id="cercaSheet" class="tipBack" style="z-index:70">
+      <div class="tipCard" style="max-height:92vh;display:flex;flex-direction:column">
+        <div id="cercaClose" class="tipClose">✕</div>
+        <div class="tipTitle">Sounds on the phone</div>
+        <input id="cercaTesto" type="search" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--blu-5);background:var(--blu-3);color:var(--blu-5);font:inherit" />
+        <div id="cercaRighe" style="display:flex;flex-direction:column;gap:6px;margin:6px 0 10px;overflow:auto;min-height:120px;flex:1"></div>
+        <button id="cercaApri" class="big gen" disabled></button>
       </div>
     </div>
 
