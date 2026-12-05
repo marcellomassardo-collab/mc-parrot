@@ -80,8 +80,8 @@
     }
     .sub { text-align: center; color: var(--testo-2); font-size: 14px; margin-top: -8px; margin-bottom: 18px; }
     
-    .sub > span:first-child { display: block; font-size: 9px; line-height: 1.4; letter-spacing: .5px; } 
-    .subNota { display: block; color: var(--testo-3); font-size: 9px; line-height: 1.4; margin-top: 2px; } 
+    .sub > span:first-child { display: block; font-size: 10px; line-height: 1.4; letter-spacing: .5px; } 
+    .subNota { display: block; color: var(--testo-3); font-size: 10px; line-height: 1.4; margin-top: 2px; } 
     
     .label, .chip, .fmtChip b, .fmtLabel, .rectime, .recmax, .progTimes,
     
@@ -101,7 +101,7 @@
     
     .chip { position: relative; }
     .chipQ { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px;
- margin-left: 7px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 10px; font-weight: 700;
+ margin-left: 7px; border: 1.5px solid currentColor; border-radius: 50%; font-size: 11px; font-weight: 700;
  line-height: 1; opacity: .55; vertical-align: 1px; }
     .chipQ:hover { opacity: 1; }
     .chipTip { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 8px);
@@ -110,7 +110,7 @@
  font-size: 12px; font-weight: 600; line-height: 1.35; white-space: normal; text-align: left; cursor: default; }
     
     .chip.bloccato { opacity: 0.55; border-style: dashed; }
-    .chipSub { display: block; font-size: 9px; opacity: 0.7; letter-spacing: 0.02em; }
+    .chipSub { display: block; font-size: 10px; opacity: 0.7; letter-spacing: 0.02em; }
     .row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
  button.big { width: 100%; padding: 16px; border: 3px solid var(--blu-5); box-shadow: 6px 6px 0 var(--cresta); border-radius: 0; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
     
@@ -127,7 +127,7 @@
  button:disabled { opacity: .4; cursor: default; }
  input[type=range] { flex: 1; accent-color: var(--cresta); }
     .status { text-align: center; color: var(--testo-2); font-size: 13px; min-height: 18px; margin-top: 12px; }
-    .note { color: var(--testo-3); font-size: 11px; text-align: center; margin-top: 18px; line-height: 1.5; }
+    .note { color: var(--testo-3); font-size: 12px; text-align: center; margin-top: 18px; line-height: 1.5; }
     
     .rectime { font-size: 15px; font-weight: 700; color: var(--testo); font-variant-numeric: tabular-nums; letter-spacing: 1px; }
     .recdot { color: var(--pericolo); animation: blink 1s steps(2, start) infinite; }
@@ -140,11 +140,11 @@
     .waveHint { color: var(--testo-3); font-size: 15px; }
     
     .recHint { color: var(--testo-2); font-size: 12px; line-height: 1.4; text-align: center; margin: 14px 2px 10px; } 
-    .recHint .rh { display: block; margin-top: 1px; color: var(--testo-3); font-size: 9px; line-height: 1.25; } 
+    .recHint .rh { display: block; margin-top: 1px; color: var(--testo-3); font-size: 10px; line-height: 1.25; } 
     .recHint .rh b { color: var(--testo-2); font-weight: 700; }
     .recHint .rhMel b { color: var(--testo-2); } 
     .guidaBox { display: none; margin: 4px 2px 10px; text-align: center; }
-    .guidaPasso { color: var(--testo-3); font-size: 11px; }
+    .guidaPasso { color: var(--testo-3); font-size: 12px; }
     .guidaTesto { color: var(--testo); font-size: 20px; font-weight: 700; line-height: 1.3; margin: 4px 0 4px; }
     .guidaTip { color: var(--testo-2); font-size: 12px; line-height: 1.35; margin: 0 4px 8px; }
     
@@ -159,7 +159,7 @@
     .fmtChip.on { background: var(--blu-3); border-color: var(--cresta); }
     .fmtChip b { display: block; color: var(--testo-2); font-size: 16px; }
     .fmtChip.on b { color: var(--cresta); }
-    .fmtChip span { color: var(--testo-3); font-size: 11px; }
+    .fmtChip span { color: var(--testo-3); font-size: 12px; }
     
     .playProg { display: none; margin: 10px 4px 0; }
     .progHit { padding: 12px 0; cursor: pointer; touch-action: none; }
@@ -167,7 +167,7 @@
     .progFill { height: 5px; border-radius: 0; background: linear-gradient(90deg, var(--blu-5), var(--cresta));
  width: 0; transition: width .1s linear; }
     .progTimes { display: flex; justify-content: space-between; margin-top: 5px; color: var(--testo-2);
- font-size: 11px; font-variant-numeric: tabular-nums; }
+ font-size: 12px; font-variant-numeric: tabular-nums; }
     
     
     .homeBtn { display: none; position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 52px; height: 52px;
@@ -192,7 +192,7 @@
  font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 14px; } 
     .tipNo { color: var(--testo-2); font-size: 13px; text-align: center; text-decoration: underline;
  cursor: pointer; margin-bottom: 16px; }
-    .tipFine { color: var(--testo-3); font-size: 11px; text-align: center; line-height: 1.45; }
+    .tipFine { color: var(--testo-3); font-size: 12px; text-align: center; line-height: 1.45; }
     
     .logoRow { display: flex; align-items: center; justify-content: center; gap: 14px; position: relative; margin-top: 22px; } 
     
@@ -211,7 +211,7 @@
     
     .tlInfo { color: var(--giallo); font-size: 12px; font-family: ui-monospace, monospace;
  margin: 2px 0 8px; min-height: 16px; }
-    .tlNota { color: var(--testo-3); font-size: 11px; margin-top: 10px; }
+    .tlNota { color: var(--testo-3); font-size: 12px; margin-top: 10px; }
     #tlCanvas { display: block; image-rendering: pixelated; cursor: crosshair; max-width: 100%; }
     
     #tlWrap { position: relative; width: 100%; }
@@ -243,17 +243,17 @@
       border: 1px solid var(--blu-3); background: transparent; color: var(--testo-3);
       font: 700 11px ui-monospace, monospace; }
     .edT.on { background: var(--giallo); color: #1C0A22; border-color: var(--giallo); }
-    .edC { display: flex; align-items: center; gap: 3px; color: var(--testo-3); font-size: 10px; }
+    .edC { display: flex; align-items: center; gap: 3px; color: var(--testo-3); font-size: 11px; }
     .edC input[type=range] { width: 66px; accent-color: var(--cresta); }
     .edC b { color: var(--testo); font: 700 10px ui-monospace, monospace; min-width: 30px; }
     .edSel { background: #1C0A22; color: var(--testo); border: 1px solid var(--blu-3);
-      border-radius: 5px; font-size: 10px; padding: 2px 3px; }
+      border-radius: 5px; font-size: 11px; padding: 2px 3px; }
     .edLiv { margin-left: auto; color: var(--giallo); font: 10px ui-monospace, monospace; }
     
     .edRiga.suona { background: rgba(255,224,102,.07); box-shadow: inset 3px 0 0 #FFE066; }
     .edRiga.suona .edNome { color: #FFE066 !important; }
     .edEq { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 6px; }
-    .edEq .edTit { color: var(--cresta); font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+    .edEq .edTit { color: var(--cresta); font-size: 12px; font-weight: 700; letter-spacing: 1px; }
     .edBarra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
     .edBarra button { border-radius: 8px; cursor: pointer; border: 1px solid var(--blu-3);
       background: var(--blu-3); color: var(--blu-5); font-size: 12px; font-weight: 700; padding: 6px 12px; }
@@ -279,12 +279,12 @@
       border: 1px solid var(--blu-3); background: #1C0A22; color: var(--testo); font-size: 14px; font-weight: 700; padding: 0 6px; }
     #edClip button:disabled, .edStoria button:disabled { opacity: .35; cursor: default; }
     .edStoria { display: flex; gap: 4px; margin-right: 4px; }
-    #edStato { color: var(--testo-3); font-size: 11px; }
+    #edStato { color: var(--testo-3); font-size: 12px; }
     
     @media (max-width: 700px) {
-      .edNome { width: 46px; font-size: 10px; }
+      .edNome { width: 46px; font-size: 11px; }
       .edC input[type=range] { width: 52px; }
-      .edC { font-size: 9px; gap: 2px; }
+      .edC { font-size: 10px; gap: 2px; }
       .edC b { min-width: 24px; }
       .edLiv { margin-left: 0; width: 100%; text-align: right; }
       #tlPanel .histCard { padding: 12px; }
@@ -295,7 +295,7 @@
     .histItem { background: var(--blu-3); border: 2px solid var(--cresta-cupo); border-radius: 0; padding: 10px; margin-bottom: 10px; }
     .histTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .histTitle { color: var(--testo-2); font-size: 13px; font-weight: 700; word-break: break-all; }
-    .histSub { color: var(--testo-3); font-size: 11px; margin: 2px 0 8px; }
+    .histSub { color: var(--testo-3); font-size: 12px; margin: 2px 0 8px; }
     .histActs { display: flex; gap: 4px; flex: none; position: relative; }
     .histA { background: var(--blu-2); color: var(--testo-2); border: 2px solid var(--cresta-cupo); border-radius: 0;
       font-size: 15px; padding: 2px 8px; cursor: pointer; line-height: 1.4; }
@@ -313,7 +313,7 @@
     #meters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     #genres .chip, #scales .chip { padding: 7px 13px 7px 6px; font-size: 12px; letter-spacing: 0; text-align: center; min-width: 0; }
     #meters .chip { padding: 7px 4px; font-size: 12px; letter-spacing: 0; text-align: center; min-width: 0; }
-    #genres .chip.lungo, #scales .chip.lungo { font-size: 11px; }
+    #genres .chip.lungo, #scales .chip.lungo { font-size: 12px; }
     
     #scales .chip { display: flex; align-items: center; justify-content: center; height: 34px; padding-top: 0; padding-bottom: 0; }
     #scales .chip .chipNome { flex: 1 1 auto; min-width: 0; }
@@ -430,7 +430,7 @@
     button.big.vid { background: linear-gradient(180deg, #8ff7ff 0%, #01cdfe 100%) !important; color: #06121c !important; border-color: #eaffff; box-shadow: 0 0 18px rgba(1,205,254,.75); text-shadow: none; }
     #s3 > .keepHint { margin: 16px 4px 0; }
     .sottoNote { margin-top: 12px; text-align: center; }
-    .sottoNote .subNota { font-size: 10px; }
+    .sottoNote .subNota { font-size: 11px; }
     
     @media (min-width: 1000px) {
       .wrap { max-width: 1380px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 22px; align-items: start; }
@@ -445,6 +445,34 @@
       #s1 { grid-column: 1; } #s2 { grid-column: 2; } #s3 { grid-column: 3; }
       #vaiBrano, #stileBtn { display: none !important; }
     }
+  
+    @font-face { font-family: 'McpRetro'; src: url('./font/retro.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+    :root { --font-retro: 'McpRetro', ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace; }
+    
+    body { letter-spacing: 1px; }
+    body.djSet #videoBox { display: none !important; }
+    
+    .disco { width: 112px; height: 112px; margin: 2px auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: repeating-radial-gradient(circle, #0b0418 0 3px, #24102c 3px 5px); border: 2px solid #01cdfe; box-shadow: 0 0 14px rgba(1,205,254,.55);
+      animation: discoGira var(--giro, 2s) linear infinite, discoBatte var(--battito, .5s) ease-out infinite; animation-play-state: paused; }
+    .disco img { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #ff7eb6; background: #150618; object-fit: cover; }
+    body.suona .disco { animation-play-state: running; }
+    @keyframes discoGira { to { transform: rotate(360deg); } }
+    @keyframes discoBatte { 0% { box-shadow: 0 0 26px rgba(1,205,254,.95); } 100% { box-shadow: 0 0 10px rgba(1,205,254,.35); } }
+    @media (prefers-reduced-motion: reduce) { .disco { animation: none; } }
+    #proLista { order: 60; margin-top: 12px; } #proLista > summary::before { content: '\2605'; }
+    .proUl { margin: 8px 0 4px; padding-inline-start: 20px; font-size: 12px; line-height: 1.6; color: var(--testo-2); text-align: start; }
+    
+    #genres .chip, #scales .chip { font-size: 10px; letter-spacing: 0; padding-left: 3px; padding-right: 10px; }
+    #genres .chip.lungo, #scales .chip.lungo { font-size: 9px; }
+    
+    button.big.gen, button.big.exp { background: linear-gradient(180deg, #8fefff 0%, #01cdfe 100%) !important; color: #0b0418 !important; border-color: #eaffff; box-shadow: 0 0 18px rgba(1,205,254,.75); }
+    .chip.on { background: #ff5fc4; color: #12041c; border-color: #ffd1f0; box-shadow: 0 0 14px rgba(255,79,176,.85); }
+    @media (max-width: 999px) { .pTab.on { background: #ff5fc4; color: #12041c; border-color: #ffd1f0; box-shadow: 0 0 14px rgba(255,79,176,.85); } .pTab.on b { color: #12041c; } }
+    @media (min-width: 1000px) { .pTab.on b { color: #ff7eb6; } }
+    .label { color: #f6dff5; text-shadow: 0 0 8px rgba(255,126,182,.5); }
+    .pTab b, .altro > summary::before, .altro > summary::after { color: #ff7eb6; }
+  
   </style>
 </head>
 <body>
@@ -472,6 +500,8 @@
       
       <div id="wave" class="wave"><span class="waveHint">Your waveform will appear here</span></div>
       
+      <div id="recAvviso" role="status" style="min-height:16px;text-align:center;color:#FFE14D;font-size:12px;"></div>
+      
       <div style="display:flex;gap:8px;align-items:stretch">
         <button id="recBtn" class="big rec" style="flex:2">● Record</button>
         <button id="pauseBtn" class="big" style="display:none;flex:1;background:var(--pericolo);color:var(--blu-0);margin-top:10px">■ Stop</button>
@@ -493,6 +523,8 @@
     </div>
     
     
+    
+    <button id="faiTuBtn" class="big gen" style="display:none">🎲 Surprise me</button>
     <button id="tutBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎓 Tutorial</button>
 
     
@@ -501,6 +533,18 @@
     <button id="addBtn" class="big" style="display:none;background:var(--blu-3);color:var(--blu-5)">➕ Add files</button>
     <div id="openPerm" class="tipFine" style="margin-top:12px;color:var(--testo-2);font-size:12px">Only use audio you have permission to use.</div>
     
+    
+    <details id="proLista" class="altro">
+      <summary>PRO</summary>
+      <ul class="proUl">
+        <li><b>Full song</b>: 2.5 to 3.5 minutes with intro, verses, chorus, bridge and ending</li>
+        <li><b>30 minutes</b> of recorded material instead of 7</li>
+        <li><b>Editor</b>: move, mute and mix every sound of the song</li>
+        <li><b>Stems</b>: every layer as a separate file for your DAW</li>
+        <li><b>DJ set</b>: 5 minutes instead of 2</li>
+        <li><b>DJ live ∞</b>: an endless set; add files and change genre while it plays</li>
+      </ul>
+    </details>
     <div class="sottoNote"><span class="subNota">We don't collect cookies or any personal data. We don't care who you are. Just have fun.</span>
     <span class="subNota">Every sound comes only from your own recording: nothing added from outside, nothing downloaded. It works in airplane mode too.</span></div>
     </section>
@@ -513,6 +557,11 @@
       <div class="dueTasti">
         <button id="surpriseBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎲 Surprise me</button>
         <button id="mixBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🔀 Mix genres</button>
+      </div>
+      
+      <div class="dueTasti">
+        <button id="djBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎧 DJ set</button>
+        <button id="djLiveBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">🎧 DJ live ∞</button>
       </div>
       
       <div class="label">Genre</div>
@@ -543,13 +592,15 @@
     
     <div id="sndRecap" style="display:none;margin-top:10px;padding:8px 10px;border:2px solid var(--blu-3);color:var(--blu-4);font-size:12px;letter-spacing:0.02em"></div>
     
-    <pre id="recapFile" style="display:none;margin:4px 0 0;padding:6px 10px;border:2px solid var(--blu-3);color:var(--blu-4);font-size:10px;line-height:1.15;white-space:pre;overflow:auto;max-height:190px"></pre>
+    <pre id="recapFile" style="display:none;margin:4px 0 0;padding:6px 10px;border:2px solid var(--blu-3);color:var(--blu-4);font-size:11px;line-height:1.15;white-space:pre;overflow:auto;max-height:190px"></pre>
     </section>
 
     
     <section id="s3" class="passo">
     
     <div id="result" style="display:none">
+      
+      <div id="disco" class="disco" aria-hidden="true"><img src="./parrot.png" alt=""></div>
       <div id="trackTitle" class="trackTitle"></div>
       <div id="trackName" class="trackName"></div>
     </div>
@@ -572,6 +623,8 @@
       <button id="shareBtn" class="big" style="display:none" disabled>⤴ Share</button>
     </div>
     
+    
+    <button id="clipBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">✂ Clip 30s</button>
     <button id="stemsBtn" class="big" style="display:none;background:var(--blu-3);color:var(--blu-5)" disabled>🎚 Stems (separate tracks)</button>
     
     <button id="tlBtn" class="big edb" style="display:none">✎ Send to editor</button>
