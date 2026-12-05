@@ -138,6 +138,8 @@ APIs).
 ## Coming soon
 
 - 📱 **Android**: native app, same engine: [download the .apk](MC-Parrot.apk) (signed build; Android still asks you to allow installing from outside the Play Store)
+- ▶️ **Google Play**: [MC Parrot on Google Play](https://play.google.com/store/apps/details?id=com.marcello.mcparrotcap). The app is in closed testing for now, so until the public release this page opens only for testers.
+- 🧪 **Become a beta tester** (free, two steps, with the same Google account as your phone): 1) join the [MC Parrot testers group](https://groups.google.com/g/mcparrot-tester); 2) open the [tester page](https://play.google.com/apps/testing/com.marcello.mcparrotcap) and press "Become a tester". Then install it from Google Play like any other app.
 - 🍎 **iOS**: native app, same engine
 
 ## Next step
