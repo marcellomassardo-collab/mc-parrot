@@ -330,8 +330,8 @@
     
     @keyframes balla { from { transform: translateY(1px) rotate(-9deg); } to { transform: translateY(-3px) rotate(9deg); } }
     .pBalla { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; margin: -8px 6px -5px 0; animation: balla .45s ease-in-out infinite alternate; }
-    body.alLavoro .logoRow img.parrot { animation: balla .45s ease-in-out infinite alternate; }
-    @media (prefers-reduced-motion: reduce) { .pBalla, body.alLavoro .logoRow img.parrot { animation: none; } }
+    
+    @media (prefers-reduced-motion: reduce) { .pBalla { animation: none; } }
     
     .trackTitle { color: var(--testo); font-size: 20px; font-weight: 700; text-align: center; margin: 12px 0 0; letter-spacing: 1px; }
     .trackTitle + .trackName { margin-top: 4px; }
@@ -635,7 +635,7 @@
       <button id="shareBtn" class="big" style="display:none" disabled>⤴ Share</button>
     </div>
     
-    <div id="expNota" style="display:none;font-size:13px;line-height:1.45;opacity:.8;margin:6px 4px 10px;text-align:center"><div>🎛 The exported song can be opened in a DAW such as FL Studio (PRO feature).</div><div>🎞 The video comes with a project file: open it in an editor such as Premiere or DaVinci Resolve and you get the timeline with every cut.</div></div>
+    <div id="expNota" style="display:none;font-size:13px;line-height:1.45;opacity:.8;margin:6px 4px 10px;text-align:center"><div>🎛 Song: opens in FL Studio or any DAW (PRO).</div><div>🎞 Video: comes with a project file for Premiere or DaVinci Resolve.</div></div>
     
     
     <button id="clipBtn" class="big" style="background:var(--blu-3);color:var(--blu-5)">✂ Clip 30s</button>
@@ -643,7 +643,7 @@
     
     <button id="tlBtn" class="big edb" style="display:none">✎ Send to editor</button>
       
-      <div id="keepHint" class="keepHint">Like this one? Download or share it now: press Generate again and you'll get a different take, not this one.</div>
+      <div id="keepHint" class="keepHint">Like it? Save it now: Generate makes a new one.</div>
     
     <div class="dueTasti">
       <button id="againBtn" class="big">♪ Generate music</button>
