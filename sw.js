@@ -1,4 +1,4 @@
-const VERSIONE = '6.61';
+const VERSIONE = '6.63';
 const CREDENZA = 'mcparrot-' + VERSIONE;
 
 const TARATO = VERSIONE.indexOf('SW_VERSION') < 0;

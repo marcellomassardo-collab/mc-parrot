@@ -695,7 +695,7 @@
     <input id="openInput" type="file" multiple accept="audio/*,video/*,.wav,.mp3,.m4a,.aac,.ogg,.flac,.opus,.aiff,.aif,.mp4,.m4v,.mov,.webm,.mkv,.3gp" style="display:none" />
     <div id="histPanel" class="histPanel">
       <div class="histCard">
-        <div class="histHead"><span>⏱ History</span><div id="histClose" class="histClose">✕</div></div>
+        <div class="histHead"><span>⏱ History</span><button id="histImport" class="histA" style="margin-left:auto;margin-right:12px">📂 WAV</button><input id="histInput" type="file" multiple accept="audio/wav,audio/x-wav,.wav" style="display:none" /><div id="histClose" class="histClose">✕</div></div>
         <div id="histBody" class="histBodyScroll"></div>
       </div>
     </div>
@@ -793,6 +793,29 @@
           <div class="chip" data-modo="montaggio" style="display:none">🎥 Your videos</div>
           <div class="chip" data-modo="cerchioVideo" style="display:none">💿 Circle + your videos</div>
         </div>
+      </div>
+    </div>
+
+    
+    <div id="vpSheet" class="tipBack" style="z-index:70">
+      <div class="tipCard" style="max-height:94vh;overflow:auto">
+        <div id="vpClose" class="tipClose">✕</div>
+        <video id="vpVideo" playsinline controls style="display:block;margin:6px auto 10px;height:42vh;max-width:100%;background:#000"></video>
+        <div id="vpNome" class="tipBody" style="font-size:12px;margin-bottom:4px;overflow-wrap:anywhere"></div>
+        <button id="vpShare" class="big gen">⤴ Share</button>
+        <button id="vpCopia" class="big" style="display:none"></button>
+        <div id="vpApp" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:18px"></div>
+      </div>
+    </div>
+
+    
+    <div id="revSheet" class="tipBack" style="z-index:70">
+      <div class="tipCard">
+        <div id="revClose" class="tipClose">✕</div>
+        <div class="tipParrot"><img class="parrot" src="parrot.png" alt="MC Parrot" style="width:64px;height:64px;object-fit:contain" /></div>
+        <div id="revTesto" class="tipBody" style="font-size:16px"></div>
+        <button id="revSi" class="big gen">★★★★★</button>
+        <div id="revNo" class="tipNo">No thanks, maybe another time</div>
       </div>
     </div>
 
