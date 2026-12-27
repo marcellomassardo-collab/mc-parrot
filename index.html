@@ -344,6 +344,8 @@
       background-size: 100% 44px, 70px 100%; transform-origin: 50% 0%; transform: perspective(300px) rotateX(64deg) translateY(0);
       animation: griglia 1.4s linear infinite; will-change: transform; } 
     @keyframes griglia { from { transform: perspective(300px) rotateX(64deg) translateY(0); } to { transform: perspective(300px) rotateX(64deg) translateY(44px); } }
+    
+    @supports not (text-wrap: balance) { body::before { display: none; } }
     body.alLavoro::before { animation-duration: .55s; } 
     
     body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 22vh; height: 18vh; z-index: -1; pointer-events: none;
